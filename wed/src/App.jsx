@@ -19,7 +19,7 @@ export default function App() {
         className="sticky top-0 h-screen overflow-hidden"
         style={{
           backgroundImage:
-            'linear-gradient(to bottom, transparent 82%, #FBF7EC 100%), radial-gradient(ellipse at 50% 42%, #FBF7EC 0%, transparent 55%), linear-gradient(to bottom, #DCE5D4 0%, #A9BC9F 100%)',
+            'radial-gradient(ellipse at 50% 48%, rgba(255, 241, 230, 0.92) 0%, rgba(255, 241, 230, 0.4) 28%, rgba(255, 241, 230, 0) 56%), linear-gradient(180deg, #f6cdd6 0%, #e9a9b9 100%)',
         }}
       >
         <div className="absolute inset-0"><Suspense fallback={null}><WeddingScene scrollProgressRef={progress} isHeroVisible={visible} /></Suspense></div>

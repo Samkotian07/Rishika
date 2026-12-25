@@ -7,13 +7,13 @@ import flowersUrl from '../assets/roses/Fluid flowers.jpg'
 export const MODEL_URLS = { groom: groomUrl, bride: brideUrl }
 export const MODEL_CONFIG = {
   // Deliberately close, like a joined-hands dance pose rather than two separate portraits.
-  groom: { position: [0.30, 0, 0], scale: 1, rotationY: -0.22, targetHeight: 1.8 },
-  // Raised slightly so the two lifted fingertips meet at the shared dance pivot.
-  bride: { position: [-0.22, 0.17, 0], scale: 1, rotationY: 0.22, targetHeight: 1.58, handPivot: [0, 1.42, 0.02] },
+  groom: { position: [0.31, 0, 0], scale: 1, rotationY: -0.22, targetHeight: 1.8 },
+  // Grounded at y = 0 so her hem shares the floor plane while her raised hand meets his at handPivot.
+  bride: { position: [-0.23, 0, 0], scale: 1, rotationY: 0.24, targetHeight: 1.74, handPivot: [-0.08, 1.74, -0.02] },
 }
 export const CAMERA_CHOREOGRAPHY = {
-  start: { position: [0, 1.72, 5.25], target: [0, 1.02, 0] },
-  coupleFrame: { position: [0, 1.72, 5.25], target: [0, 1.02, 0] },
+  start: { position: [-0.04, 1.02, 3.45], target: [-0.04, 0.9, 0] },
+  coupleFrame: { position: [-0.04, 1.02, 3.45], target: [-0.04, 0.9, 0] },
 }
 export const ROSE_ASSETS = {
   rose: { src: roseUrl, alt: 'Burgundy rose accent' }, spray: { src: sprayUrl, alt: 'Floral accent' }, flowers: { src: flowersUrl, alt: 'Floral accent' },
