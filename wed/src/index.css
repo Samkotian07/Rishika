@@ -4,8 +4,8 @@
 
 @layer base {
   html {
-    background-color: #FFF5F7;
-    color: #3A1520;
+    background-color: #FBF7EC;
+    color: #3D382F;
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     scroll-behavior: auto;
   }
@@ -13,9 +13,9 @@
   body {
     margin: 0;
     overflow-x: clip;
-    background: radial-gradient(circle at 18% 12%, #FFE4EC 0%, transparent 45%),
-      radial-gradient(circle at 82% 24%, #FDE8EE 0%, transparent 48%),
-      #FFF5F7;
+    background: radial-gradient(circle at 18% 12%, #DCE5D4 0%, transparent 45%),
+      radial-gradient(circle at 82% 24%, #A9BC9F 0%, transparent 48%),
+      #FBF7EC;
   }
 
   /* Lenis smooth scroll base rules */
@@ -38,34 +38,34 @@
 }
 
 @layer utilities {
-  /* Seamlessly dissolves white/light JPG or non-transparent PNG floral backgrounds into the blush-pink theme */
+  /* Seamlessly dissolves light floral image backgrounds into the page theme */
   .floral-blend {
     mix-blend-mode: multiply;
     pointer-events: none;
     user-select: none;
   }
 
-  .rosy-card {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(253, 232, 238, 0.72));
+  .sage-card {
+    background: linear-gradient(145deg, rgba(251, 247, 236, 0.92), rgba(220, 229, 212, 0.78));
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
 }
 
-/* Custom rosy scrollbar */
+/* Custom themed scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #FFF5F7;
+  background: #FBF7EC;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(142, 27, 58, 0.28);
+  background: rgba(110, 16, 41, 0.26);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(142, 27, 58, 0.48);
+  background: rgba(110, 16, 41, 0.44);
 }

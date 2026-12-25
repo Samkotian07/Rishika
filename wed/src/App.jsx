@@ -14,8 +14,14 @@ export default function App() {
     return () => { cancelAnimationFrame(id); lenis.destroy(); removeEventListener('resize', update); io.disconnect() }
   }, [])
   return <main>
-    <section ref={hero} className="relative h-[250vh]">
-      <div className="sticky top-0 h-screen overflow-hidden bg-[radial-gradient(circle_at_50%_35%,#FFE4EC,#FDE8EE_55%,#FFF5F7)]">
+    <section ref={hero} className="relative h-[250vh] text-[#6E1029]">
+      <div
+        className="sticky top-0 h-screen overflow-hidden"
+        style={{
+          backgroundImage:
+            'linear-gradient(to bottom, transparent 82%, #FBF7EC 100%), radial-gradient(ellipse at 50% 42%, #FBF7EC 0%, transparent 55%), linear-gradient(to bottom, #DCE5D4 0%, #A9BC9F 100%)',
+        }}
+      >
         <div className="absolute inset-0"><Suspense fallback={null}><WeddingScene scrollProgressRef={progress} isHeroVisible={visible} /></Suspense></div>
       </div>
     </section>

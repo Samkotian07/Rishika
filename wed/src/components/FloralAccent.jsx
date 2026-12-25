@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 /**
  * Renders decorative floral / rose images with `mix-blend-multiply` so any solid
- * white/light background melts seamlessly into the blush-pink theme.
+ * white/light background melts seamlessly into the cream-and-sage theme.
  * Falls back cleanly to a subtle inline SVG rose flourish if an asset fails to load.
  */
 export default function FloralAccent({
