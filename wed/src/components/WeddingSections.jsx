@@ -19,7 +19,7 @@ const SectionArtwork = ({ className = '' }) => (
     src={sectionArtwork}
     alt=""
     aria-hidden="true"
-    className={`pointer-events-none absolute block select-none object-contain opacity-18 mix-blend-multiply lg:opacity-40 ${className}`}
+    className={`section-artwork pointer-events-none absolute block select-none object-contain opacity-18 mix-blend-multiply lg:opacity-40 ${className}`}
   />
 )
 

@@ -52,6 +52,19 @@
   }
 }
 
+/* On phones, show the supplied transparent illustration as a deliberate
+   centered watermark instead of cropping it into desktop-style corners. */
+@media (max-width: 1023px) {
+  .section-artwork {
+    left: 50% !important;
+    top: 50% !important;
+    width: min(26rem, 110vw) !important;
+    height: min(26rem, 110vw) !important;
+    opacity: 0.42 !important;
+    transform: translate(-50%, -50%) !important;
+  }
+}
+
 /* Custom themed scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
