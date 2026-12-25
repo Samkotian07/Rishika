@@ -46,9 +46,9 @@
   }
 
   .rosy-card {
-    background: linear-gradient(145deg, rgba(255, 241, 230, 0.90), rgba(246, 205, 214, 0.78));
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: linear-gradient(145deg, rgba(246, 205, 214, 0.1));
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(7px);
   }
 }
 
