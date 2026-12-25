@@ -4,8 +4,8 @@
 
 @layer base {
   html {
-    background-color: #FBF7EC;
-    color: #3D382F;
+    background-color: #f6cdd6;
+    color: #431420;
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     scroll-behavior: auto;
   }
@@ -13,9 +13,9 @@
   body {
     margin: 0;
     overflow-x: clip;
-    background: radial-gradient(circle at 18% 12%, #DCE5D4 0%, transparent 45%),
-      radial-gradient(circle at 82% 24%, #A9BC9F 0%, transparent 48%),
-      #FBF7EC;
+    background: radial-gradient(circle at 18% 12%, #fff1e6 0%, transparent 45%),
+      radial-gradient(circle at 82% 24%, #e9a9b9 0%, transparent 48%),
+      #f6cdd6;
   }
 
   /* Lenis smooth scroll base rules */
@@ -45,8 +45,8 @@
     user-select: none;
   }
 
-  .sage-card {
-    background: linear-gradient(145deg, rgba(251, 247, 236, 0.92), rgba(220, 229, 212, 0.78));
+  .rosy-card {
+    background: linear-gradient(145deg, rgba(255, 241, 230, 0.90), rgba(246, 205, 214, 0.78));
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
@@ -58,14 +58,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #FBF7EC;
+  background: #f6cdd6;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(110, 16, 41, 0.26);
+  background: rgba(110, 16, 41, 0.28);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(110, 16, 41, 0.44);
+  background: rgba(110, 16, 41, 0.48);
 }

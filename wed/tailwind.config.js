@@ -4,19 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        cream: {
-          DEFAULT: '#FBF7EC',
-          soft: '#F6F4E9',
+        blush: {
+          DEFAULT: '#f6cdd6',
+          deep: '#e9a9b9',
+          glow: '#fff1e6',
+          soft: '#fbe5ea',
         },
-        sage: {
-          DEFAULT: '#A9BC9F',
-          light: '#DCE5D4',
-          mid: '#C4D0B8',
-          dark: '#71856A',
+        cream: {
+          DEFAULT: '#fff1e6',
+          soft: '#fff8f3',
         },
         crimson: {
           DEFAULT: '#6E1029',
-          light: '#87354B',
+          light: '#8E1B3A',
           dark: '#4E0C1E',
         },
         petal: {
@@ -26,7 +26,7 @@ export default {
         },
         gold: {
           DEFAULT: '#C5A059',
-          rose: '#75623F',
+          rose: '#9E5365',
           soft: '#E8D5B5',
         },
         haldi: {
@@ -35,8 +35,8 @@ export default {
           soft: '#FFF8DC',
         },
         ink: {
-          DEFAULT: '#3D382F',
-          muted: '#625C51',
+          DEFAULT: '#431420',
+          muted: '#713847',
         },
       },
       fontFamily: {
@@ -44,8 +44,8 @@ export default {
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        sage: '0 20px 50px -15px rgba(110, 16, 41, 0.12)',
-        'sage-lg': '0 28px 64px -18px rgba(110, 16, 41, 0.17)',
+        rosy: '0 20px 50px -15px rgba(110, 16, 41, 0.14)',
+        'rosy-lg': '0 28px 64px -18px rgba(110, 16, 41, 0.22)',
         haldi: '0 18px 46px -14px rgba(212, 160, 23, 0.22)',
       },
       keyframes: {
