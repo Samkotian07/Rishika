@@ -20,7 +20,13 @@ function Model({ url, config, bare = false }) {
   return bare ? inner : <group position={config.position} rotation={[0, config.rotationY, 0]}>{inner}</group>
 }
 
-function Couple({ scrollProgressRef, config }) {
+function Couple({ scrollProgressRef, config, onReady }) {
+  // This subtree mounts when both GLBs resolve. Allow one frame to paint.
+  const frames = useRef(0)
+  useFrame(() => {
+    if (frames.current < 2 && ++frames.current === 2) onReady(true)
+  })
+
   const bride = useRef(), angle = useRef(config.bride.rotationY)
   useFrame((_, delta) => { const t = THREE.MathUtils.clamp(scrollProgressRef.current * 2, 0, 1); angle.current = THREE.MathUtils.damp(angle.current, config.bride.rotationY + t * Math.PI * 4, 7, Math.min(delta,.05)); if (bride.current) bride.current.rotation.y = angle.current })
   const pivot = config.bride.handPivot
@@ -77,14 +83,14 @@ function Debug({ config, setConfig }) {
   </aside>
 }
 
-export default function WeddingScene({ scrollProgressRef, isHeroVisible }) {
+export default function WeddingScene({ scrollProgressRef, isHeroVisible, onReady }) {
   const [config, setConfig] = useState(MODEL_CONFIG)
   return <div className="h-full w-full"><Canvas dpr={[1,1.5]} shadows={false} frameloop={isHeroVisible ? 'always' : 'never'} camera={{ fov:40, position:CAMERA_CHOREOGRAPHY.start.position }} gl={{ alpha:true, antialias:true, powerPreference:'high-performance', toneMapping:THREE.NeutralToneMapping, toneMappingExposure:1, outputColorSpace:THREE.SRGBColorSpace }} onCreated={({ gl }) => { gl.toneMapping = THREE.NeutralToneMapping; gl.toneMappingExposure = 1; gl.outputColorSpace = THREE.SRGBColorSpace }}>
     <ambientLight intensity={0.25} /><directionalLight position={[3.5,4.5,4.5]} intensity={1.8} color="#fff4ea" /><directionalLight position={[-3.5,3,-4]} intensity={1.4} color="#ffc2a1" />
     <EnvironmentErrorBoundary><Suspense fallback={<StudioFallbackEnvironment />}><Environment preset="studio" environmentIntensity={0.35} /></Suspense></EnvironmentErrorBoundary>
     <CameraRig scrollProgressRef={scrollProgressRef} />
     <Suspense fallback={null}>
-      <Couple scrollProgressRef={scrollProgressRef} config={config} />
+      <Couple onReady={onReady} scrollProgressRef={scrollProgressRef} config={config} />
       <ContactShadows position={[0,-0.002,0]} frames={2} resolution={256} opacity={0.78} scale={2.2} blur={1.05} far={0.85} color="#3a0d18" />
     </Suspense>
   </Canvas><Debug config={config} setConfig={setConfig} /></div>

@@ -29,6 +29,5 @@ export const WEDDING_DATA = {
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Alliance+Convention+Hall%2C+Seethangoli',
   mapEmbedUrl: 'https://maps.google.com/maps?q=Alliance%20Convention%20Hall%2C%20Seethangoli&z=14&output=embed',
   blessingNote: 'Presents in Blessings only', bestCompliments: 'Nishmitha & Sooraj Kumbla, Relatives & Friends',
-  rsvpEndpoint: import.meta.env.VITE_RSVP_ENDPOINT || '',
-  events: [{ id: 'haldi', title: 'Haldi Ceremony', dressCode: 'Mustard Yellow', color: '#E1AD01' }, { id: 'muhurtham', title: 'Muhurtham', time: '11:00 AM to 12:20 PM, Mesha Lagnam (IST)' }],
+  events: [{ id: 'haldi', title: 'Haldi Ceremony', date: '2027-02-04', dressCode: 'Mustard Yellow', venue: 'Royal Heritage Resort, Seethangoli' }, { id: 'muhurtham', title: 'Muhurtham', time: '11:00 AM to 12:20 PM, Mesha Lagnam (IST)' }],
 }

@@ -1,27 +1,70 @@
-import { useEffect, useState } from 'react'
-import { CalendarPlus, MapPin, Send } from 'lucide-react'
+﻿import { useEffect, useState } from 'react'
+import { CalendarPlus, MapPin, ArrowUpRight } from 'lucide-react'
 import { WEDDING_DATA as W } from '../config/weddingData'
-import sectionArtwork from '../assets/images.png'
+import couple from '../assets/haldi-couple.png'
+import peacock from '../assets/florals/peacock.png'
+import roses from '../assets/florals/rose-watercolor.png'
+import stem from '../assets/florals/crimson-stem.png'
+import spray from '../assets/florals/burgundy-spray.png'
+import foliage from '../assets/florals/foliage-sprig.png'
+import butterfly from '../assets/florals/crimson-butterfly.png'
+import silk from '../assets/florals/fluid-butterfly.png'
+import rose from '../assets/roses/Preserved Burgundy Rose.jpg'
 
 const Card = ({ children, className = '', solid = false }) => (
-  <div
-    className={`${solid ? '' : 'rosy-card'} rounded-3xl border border-gold/40 p-7 shadow-rosy sm:p-10 ${className}`}
-  >
+  <div className={(solid ? '' : 'rosy-card ') + 'rounded-3xl p-6 sm:p-10 ' + className}>
     {children}
   </div>
 )
 
-// The supplied transparent PNG is reused as a quiet, responsive decorative layer.
-// It remains behind interactive content and is hidden on compact screens where it
-// would compete with the invitation copy.
-const SectionArtwork = ({ className = '' }) => (
-  <img
-    src={sectionArtwork}
-    alt=""
-    aria-hidden="true"
-    className={`section-artwork pointer-events-none absolute block select-none object-contain opacity-18 mix-blend-multiply lg:opacity-40 ${className}`}
-  />
-)
+const guide = {
+  Kasaragod: [
+    ['Bekal Fort', 'Walk the ramparts for sweeping views of the Arabian Sea.'],
+    ['Ananthapura Lake Temple', 'Pause by the water at this temple set in a lake.'],
+    ['Chandragiri Fort', 'Look out over the river as it winds towards the coast.'],
+    ['Kasaragod Backwaters', 'Take a slow boat ride past the palms of Valiyaparamba.','Valiyaparamba Backwaters'],
+  ],
+  Mangalore: [
+    ['Panambur Beach', 'Spend an evening by the waves with a beachside snack.'],
+    ['Kudroli Gokarnath Temple', 'Take in the golden towers and colourful sculptures.'],
+    ['Mangaladevi Temple', 'Visit the shrine that gave the city its name.'],
+    ['Tannirbhavi Beach', 'Bring a book for a quiet afternoon on the sand.'],
+    ['Coastal favourites', 'Try a spicy ghee roast, then cool off with a Gadbad sundae at Pabbas.', 'Pabbas'],
+  ],
+}
+
+function Explore() {
+  return (
+    <section id="explore" className="relative mx-auto max-w-5xl">
+      <img src={silk} alt="" loading="lazy" className="mx-auto w-16" />
+      <h2 className="mb-9 text-center font-display text-4xl text-crimson sm:text-5xl">
+        Explore Kasaragod &amp; Mangalore
+      </h2>
+      <div className="relative grid gap-6 md:grid-cols-2">
+        <img src={spray} alt="" loading="lazy" className="accent left-0 bottom-0" />
+        <img src={foliage} alt="" loading="lazy" className="accent right-0 top-0" />
+        {Object.entries(guide).map(([city, places]) => (
+          <Card key={city}>
+            <h3 className="font-display text-4xl italic text-crimson">{city}</h3>
+            <ul className="mt-3 divide-y divide-crimson/15">
+              {places.map(([name, description, location]) => (
+                <li key={name}>
+                  <a className="block py-4 hover:text-crimson" target="_blank" rel="noreferrer"
+                    href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((location || name) + ', ' + city)}>
+                    <span className="flex items-center justify-between gap-3 font-display text-2xl font-semibold">
+                      {name}<ArrowUpRight size={16} aria-hidden="true" />
+                    </span>
+                    <span className="mt-1 block text-sm leading-relaxed">{description}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        ))}
+      </div>
+    </section>
+  )
+}
 
 function Countdown() {
   const [n, setN] = useState(() => Date.now())
@@ -41,12 +84,12 @@ function Countdown() {
       {units.map(([l, v]) => (
         <div
           key={l}
-          className="rounded-xl border border-petal-soft/70 bg-cream/90 p-3 text-center"
+          className="rounded-xl border border-petal-soft/70 bg-white/40 py-3 text-center"
         >
           <b className="block font-display text-3xl text-crimson">
             {String(v).padStart(2, '0')}
           </b>
-          <span className="text-[10px] uppercase tracking-wider text-ink-muted">
+          <span className="text-[9px] sm:text-[10px] uppercase tracking-wider text-ink-muted">
             {l}
           </span>
         </div>
@@ -70,70 +113,30 @@ function calendar() {
 }
 
 export default function WeddingSections() {
-  const [form, setForm] = useState({
-    name: '',
-    contact: '',
-    guests: '1',
-    attending: 'yes',
-    dietaryNotes: '',
-  })
-  const [msg, setMsg] = useState('')
-  const [busy, setBusy] = useState(false)
-
-  const submit = async (e) => {
-    e.preventDefault()
-    const valid =
-      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.contact) ||
-      form.contact.replace(/\D/g, '').length >= 7
-    if (form.name.trim().length < 2 || !valid) {
-      setMsg('Please enter your name and a valid phone or email.')
-      return
-    }
-    setBusy(true)
-    try {
-      if (!W.rsvpEndpoint) throw Error()
-      const r = await fetch(W.rsvpEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      })
-      if (!r.ok) throw Error()
-      setMsg('Thank you — your RSVP has been saved.')
-    } catch {
-      setMsg('Unable to save RSVP. Please try again later.')
-    } finally {
-      setBusy(false)
-    }
-  }
-
   return (
     <div
-      className="space-y-16 px-4 py-20 sm:px-6"
+      className="overflow-clip space-y-16 px-4 py-20 sm:px-6"
       style={{
         backgroundImage:
           'radial-gradient(ellipse at 50% 18%, rgba(255, 241, 230, 0.55) 0%, transparent 60%), linear-gradient(180deg, #e9a9b9 0%, #f6cdd6 45%, #e9a9b9 100%)',
       }}
     >
       <section className="relative mx-auto max-w-4xl text-center">
-        <SectionArtwork className="-left-64 -top-44 h-[34rem] w-[34rem] -rotate-12" />
-        <Card className="relative z-10">
-          <div className="font-display text-lg text-crimson">
-            {W.invocations.map((x) => (
-              <p key={x}>{x}</p>
-            ))}
-          </div>
-          <h2 className="mt-6 font-display text-4xl text-crimson">
+        <img src={roses} className="accent left-0 -top-8" alt="" />
+        <Card className="relative">
+          <img src={butterfly} alt="" className="absolute -top-6 right-5 w-16" />
+          <h2 className="mt-2 font-display text-4xl text-crimson">
             With love from our family
           </h2>
           <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-ink">
             {W.hosts}
           </p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
-            <div className="rounded-2xl border border-petal-soft/70 bg-cream/65 p-5">
+            <div className="rounded-2xl border border-petal-soft/70 bg-white/25 p-5">
               <b className="text-crimson">Bride</b>
               <p className="mt-1 text-ink">{W.bride}</p>
             </div>
-            <div className="rounded-2xl border border-petal-soft/70 bg-cream/65 p-5">
+            <div className="rounded-2xl border border-petal-soft/70 bg-white/25 p-5">
               <b className="text-crimson">Groom</b>
               <p className="mt-1 text-ink">{W.groom}</p>
             </div>
@@ -142,7 +145,7 @@ export default function WeddingSections() {
       </section>
 
       <section className="relative mx-auto max-w-2xl text-center">
-        <SectionArtwork className="-right-80 -top-40 h-[32rem] w-[32rem] rotate-12" />
+        <img src={stem} alt="" className="accent right-0 top-0" loading="lazy" />
         <Card className="relative z-10">
           <p className="text-xs uppercase tracking-[.25em] text-gold-rose">
             Save the date
@@ -161,31 +164,22 @@ export default function WeddingSections() {
       </section>
 
       <section className="relative mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
-        <SectionArtwork className="-left-72 -bottom-52 h-[35rem] w-[35rem] rotate-[18deg]" />
-        {W.events.map((e) => (
-          <Card
-            key={e.id}
-            className={`relative z-10 ${e.id === 'haldi' ? 'border-2 border-haldi' : ''}`}
-          >
-            <span
-              className="rounded-full px-3 py-1 text-xs font-bold"
-              style={{
-                background: e.color || '#FCE4EC',
-                color: e.color ? '#5f4600' : '#6E1029',
-              }}
-            >
-              {e.id === 'haldi' ? 'Mustard Yellow' : 'Wedding ceremony'}
-            </span>
-            <h2 className="mt-5 font-display text-4xl text-crimson">
-              {e.title}
-            </h2>
-            {e.time && <p className="mt-3 text-ink">{e.time}</p>}
+        {W.events.map(e => (
+          <Card key={e.id} className={'ceremony ' + e.id}>
+            <img src={e.id === 'haldi' ? couple : peacock} alt="" loading="lazy" />
+            <h2 className="font-display text-4xl font-semibold">{e.title}</h2>
+            {e.date && (
+              <time dateTime={e.date} className="mt-2 block font-display text-2xl font-semibold">
+                {new Date(e.date).toLocaleDateString('en-GB', { dateStyle: 'full', timeZone: 'UTC' })}
+              </time>
+            )}
+            <p className="my-3">{e.venue || W.venue}</p>
+            {e.time ? <p>{e.time}</p> : <p className="dress">Dress code &middot; {e.dressCode}</p>}
           </Card>
         ))}
       </section>
 
       <section className="relative mx-auto max-w-5xl">
-        <SectionArtwork className="-right-72 -top-64 h-[42rem] w-[42rem] -rotate-6" />
         <Card className="relative z-10 grid gap-7 lg:grid-cols-2">
           <div>
             <MapPin className="text-crimson" />
@@ -216,7 +210,6 @@ export default function WeddingSections() {
       </section>
 
       <section className="relative mx-auto max-w-2xl text-center">
-        <SectionArtwork className="-left-72 -top-64 h-[37rem] w-[37rem] rotate-6" />
         <Card
           solid
           className="relative z-10 bg-gradient-to-br from-crimson to-crimson-dark text-white"
@@ -231,64 +224,10 @@ export default function WeddingSections() {
         </Card>
       </section>
 
-      <section className="relative mx-auto max-w-2xl">
-        <SectionArtwork className="-right-72 -bottom-60 h-[38rem] w-[38rem] -rotate-12" />
-        <Card className="relative z-10">
-          <h2 className="text-center font-display text-4xl text-crimson">RSVP</h2>
-          <form onSubmit={submit} className="mt-7 space-y-4">
-            {[
-              ['name', 'Name'],
-              ['contact', 'Phone or email'],
-              ['guests', 'Guests'],
-            ].map(([k, l]) => (
-              <label className="block text-sm font-medium text-ink" key={k}>
-                {l}
-                <input
-                  required={k !== 'guests'}
-                  type={k === 'guests' ? 'number' : 'text'}
-                  min="1"
-                  value={form[k]}
-                  onChange={(e) => setForm({ ...form, [k]: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-crimson/20 bg-cream/85 p-3 text-ink focus:outline-none focus:ring-2 focus:ring-crimson/35"
-                />
-              </label>
-            ))}
-            <label className="block text-sm font-medium text-ink">
-              Attending
-              <select
-                value={form.attending}
-                onChange={(e) =>
-                  setForm({ ...form, attending: e.target.value })
-                }
-                className="mt-1 w-full rounded-xl border border-crimson/20 bg-cream/85 p-3 text-ink focus:outline-none focus:ring-2 focus:ring-crimson/35"
-              >
-                <option value="yes">Joyfully attending</option>
-                <option value="no">With blessings</option>
-              </select>
-            </label>
-            <label className="block text-sm font-medium text-ink">
-              Dietary notes
-              <textarea
-                value={form.dietaryNotes}
-                onChange={(e) =>
-                  setForm({ ...form, dietaryNotes: e.target.value })
-                }
-                className="mt-1 w-full rounded-xl border border-crimson/20 bg-cream/85 p-3 text-ink focus:outline-none focus:ring-2 focus:ring-crimson/35"
-              />
-            </label>
-            <button
-              disabled={busy}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-crimson p-4 text-white transition-colors hover:bg-crimson-light disabled:opacity-60"
-            >
-              <Send size={16} />
-              {busy ? 'Saving…' : 'Confirm RSVP'}
-            </button>
-            {msg && <p className="text-center text-sm text-crimson">{msg}</p>}
-          </form>
-        </Card>
-      </section>
+      <Explore />
 
       <footer className="py-8 text-center">
+        <img src={rose} alt="" loading="lazy" className="mx-auto mb-4 w-12 mix-blend-multiply" />
         <div className="mx-auto grid h-16 w-16 place-items-center rounded-full border border-gold bg-crimson font-display text-xl text-gold-soft shadow-rosy">
           {W.monogram}
         </div>
@@ -299,3 +238,4 @@ export default function WeddingSections() {
     </div>
   )
 }
+
