@@ -86,7 +86,9 @@ function Debug({ config, setConfig }) {
 export default function WeddingScene({ scrollProgressRef, isHeroVisible, onReady }) {
   const [config, setConfig] = useState(MODEL_CONFIG)
   return <div className="h-full w-full"><Canvas dpr={[1,1.5]} shadows={false} frameloop={isHeroVisible ? 'always' : 'never'} camera={{ fov:40, position:CAMERA_CHOREOGRAPHY.start.position }} gl={{ alpha:true, antialias:true, powerPreference:'high-performance', toneMapping:THREE.NeutralToneMapping, toneMappingExposure:1, outputColorSpace:THREE.SRGBColorSpace }} onCreated={({ gl }) => { gl.toneMapping = THREE.NeutralToneMapping; gl.toneMappingExposure = 1; gl.outputColorSpace = THREE.SRGBColorSpace }}>
-    <ambientLight intensity={0.25} /><directionalLight position={[3.5,4.5,4.5]} intensity={1.8} color="#fff4ea" /><directionalLight position={[-3.5,3,-4]} intensity={1.4} color="#ffc2a1" />
+    <ambientLight intensity={0.4} />
+    <directionalLight position={[-1, 1.5, 5]} intensity={0.5} color="#fffaf5" />
+   <directionalLight position={[3.5,4.5,4.5]} intensity={1.8} color="#fff4ea" /><directionalLight position={[-3.5,3,-4]} intensity={1.4} color="#ffc2a1" />
     <EnvironmentErrorBoundary><Suspense fallback={<StudioFallbackEnvironment />}><Environment preset="studio" environmentIntensity={0.35} /></Suspense></EnvironmentErrorBoundary>
     <CameraRig scrollProgressRef={scrollProgressRef} />
     <Suspense fallback={null}>

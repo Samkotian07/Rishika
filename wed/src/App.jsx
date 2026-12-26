@@ -3,6 +3,7 @@ import bouquet from './assets/florals/ivory-bouquet.png'
 import lamp from './assets/lamp.svg'
 import { WEDDING_DATA as W } from './config/weddingData'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { ChevronsDown } from 'lucide-react'
 import Lenis from 'lenis'
 const WeddingScene = lazy(() => import('./components/WeddingScene'))
 const WeddingSections = lazy(() => import('./components/WeddingSections'))
@@ -33,7 +34,12 @@ export default function App() {
           <Suspense fallback={null}>
             <WeddingScene scrollProgressRef={progress} isHeroVisible={visible} onReady={setReady} />
           </Suspense>
-          {!ready && (
+          {ready ? (
+            <div className="scroll-cue">
+              Scroll down
+              <ChevronsDown size={17} aria-hidden="true" />
+            </div>
+          ) : (
             <div role="status" className="absolute inset-0 grid place-content-center justify-items-center gap-4 pointer-events-none">
               <span className="heart-loader" aria-hidden="true">&hearts;</span>
               <p className="font-display text-2xl italic">Loading our invitation&hellip;</p>
