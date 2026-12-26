@@ -26,15 +26,9 @@ export default function App() {
     addEventListener('resize', update); const io = new IntersectionObserver(([x]) => setVisible(x.isIntersecting), { rootMargin: '100px' }); io.observe(hero.current); update()
     return () => { cancelAnimationFrame(id); lenis.destroy(); removeEventListener('resize', update); io.disconnect() }
   }, [])
-  return <main>
+  return <main className="invitation-page">
     <section ref={hero} className="invitation relative h-[160vh] text-[#6E1029]">
-      <div
-        className="sticky top-0 h-screen overflow-hidden"
-        style={{
-          backgroundImage:
-            'radial-gradient(ellipse at 50% 48%, rgba(255, 241, 230, 0.92) 0%, rgba(255, 241, 230, 0.4) 28%, rgba(255, 241, 230, 0) 56%), linear-gradient(180deg, #f6cdd6 0%, #e9a9b9 100%)',
-        }}
-      >
+      <div className="sticky top-0 h-screen overflow-hidden">
         <div className="portraits absolute inset-0">
           <Suspense fallback={null}>
             <WeddingScene scrollProgressRef={progress} isHeroVisible={visible} onReady={setReady} />
@@ -55,7 +49,7 @@ export default function App() {
             <img src={lamp} alt="" />
           </div>
           <p className="italic">With our families by our side,</p>
-          <h1>Rishika <span>weds</span> Srijith</h1>
+          <h1>Rishika<span>weds</span> Srijith </h1>
           <p>We invite you to bless our marriage.</p>
           <p className="dateline">07 &nbsp; February &nbsp; 2027</p>
         </div>

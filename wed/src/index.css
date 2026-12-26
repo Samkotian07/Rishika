@@ -46,6 +46,24 @@
   }
 
 }
+.invitation-page {
+  isolation: isolate;
+}
+
+/* Keep a single continuous floral backdrop on mobile and desktop. */
+.invitation-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #f6cdd6 url('./assets/hero-petals.jpg') center / cover no-repeat;
+}
+
+.invitation-details {
+  background: linear-gradient(transparent, rgba(255, 242, 235, .48) 5rem);
+}
+
 .rosy-card {
   position: relative;
   background: linear-gradient(135deg, #ffffff80, #fff7f435 35%, #fff1f336 72%, #ffffff69), #fffbf71a;
@@ -95,7 +113,9 @@
   gap:3vh;
   opacity:var(--reveal);
   background:radial-gradient(ellipse,#fff5e9c9,transparent 75%);
-  font-size:clamp(1.15rem,3vw,2rem);
+  font-size:min(clamp(1.05rem,2.65vw,1.85rem),5vh);
+  padding-inline:4vw;
+  line-height:1.35;
   pointer-events:none;
 }
 .welcome > img { position:absolute; width:min(27vw,39vh); translate:0 calc(45px * (1 - var(--reveal))) }
@@ -105,17 +125,23 @@
   display:flex;
   align-items:center;
   gap:2vw;
-  font-size:clamp(15px,4.3vw,23px);
-  font-weight:600;
+  font-size:clamp(14px,4vw,22px);
+  font-weight:500;
+  line-height:1.55;
 }
 .prayer img { width:min(9vw,6vh) }
-.welcome h1 { font-size:min(11vw,15vh); line-height:.95; letter-spacing:-.045em }
+.welcome h1 {
+  font: 400 min(9.8vw, 15vh) / 1.2 'Great Vibes', 'Brush Script MT', Georgia, serif;
+  color:#781631;
+  white-space:nowrap;
+}
 .welcome h1 span {
   display:inline-block;
   vertical-align:middle;
-  font-style:italic;
-  font-size:.36em;
-  letter-spacing:0;
+  font: italic 400 .32em / 1 'Cormorant Garamond', Georgia, serif;
+  letter-spacing:.06em;
+  margin:0 .32em;
+  color:#88432f;
 }
 .dateline {
   font:600 clamp(10px,2vw,13px) 'Plus Jakarta Sans',sans-serif;
@@ -125,8 +151,8 @@
   padding-top:2vh;
 }
 @media(max-width:680px) and (orientation:portrait) {
-  .welcome h1 { font-size:min(20vw,11vh) }
-  .welcome h1 span { display:block; margin:.28em 0 }
+  .welcome h1 { font-size:min(21vw,11vh); line-height:1.05 }
+  .welcome h1 span { display:block; margin:.32em 0 .55em }
   .welcome > img { width:min(38vw,20vh) }
 }
 @media(prefers-reduced-motion:no-preference) {

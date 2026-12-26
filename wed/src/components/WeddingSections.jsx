@@ -114,13 +114,7 @@ function calendar() {
 
 export default function WeddingSections() {
   return (
-    <div
-      className="overflow-clip space-y-16 px-4 py-20 sm:px-6"
-      style={{
-        backgroundImage:
-          'radial-gradient(ellipse at 50% 18%, rgba(255, 241, 230, 0.55) 0%, transparent 60%), linear-gradient(180deg, #e9a9b9 0%, #f6cdd6 45%, #e9a9b9 100%)',
-      }}
-    >
+    <div className="invitation-details overflow-clip space-y-16 px-4 py-20 sm:px-6">
       <section className="relative mx-auto max-w-4xl text-center">
         <img src={roses} className="accent left-0 -top-8" alt="" />
         <Card className="relative">
