@@ -33,7 +33,7 @@ const guide = {
     ['Coastal favourites', 'Try a spicy ghee roast, then cool off with a Gadbad sundae at Pabbas.', 'Pabbas'],
   ],
 }
-
+{/*}
 function Explore() {
   return (
     <section id="explore" className="relative mx-auto max-w-5xl">
@@ -66,7 +66,7 @@ function Explore() {
     </section>
   )
 }
-
+*/}
 function Countdown() {
   const [n, setN] = useState(() => Date.now())
   useEffect(() => {
@@ -234,7 +234,7 @@ export default function WeddingSections() {
         </Card>
       </section>
 
-      <Explore />
+      {/* <Explore /> */}
 
       <footer className="py-8 text-center">
         <img src={rose} alt="" loading="lazy" className="mx-auto mb-4 w-12 mix-blend-multiply" />
