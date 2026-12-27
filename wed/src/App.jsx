@@ -86,11 +86,12 @@ export default function App() {
     const update = () => {
       const e = hero.current
       if (!e) return
-      const screensScrolled = -e.getBoundingClientRect().top / Math.max(1, innerHeight)
-      progress.current = Math.max(0, Math.min(1, screensScrolled))
-      const reveal = Math.min(1, Math.max(0, screensScrolled / 0.46))
+      // Keep the couple visible for two scroll lengths, then reveal the invitation.
+      const screensScrolled = -e.getBoundingClientRect().top / Math.max(1, e.offsetHeight / 4)
+      progress.current = Math.max(0, Math.min(1, screensScrolled / 2))
+      const reveal = Math.min(1, Math.max(0, (screensScrolled - 2) / 0.6))
       e.style.setProperty('--reveal', reveal)
-      e.classList.toggle('revealed', screensScrolled > 0.08)
+      e.classList.toggle('revealed', reveal > 0.12)
     }
     lenis.on('scroll', update); let id
     const loop = t => { lenis.raf(t); id = requestAnimationFrame(loop) }; id = requestAnimationFrame(loop)
@@ -99,7 +100,7 @@ export default function App() {
   }, [])
   return <main className="invitation-page">
     <InvitationMusic />
-    <section ref={hero} className="invitation relative h-[160vh] text-[#6E1029]">
+    <section ref={hero} className="invitation relative h-[400vh] text-[#6E1029]">
       <div className="sticky top-0 h-screen overflow-hidden">
         <div className="portraits absolute inset-0">
           <Suspense fallback={null}>

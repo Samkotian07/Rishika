@@ -27,8 +27,13 @@ function Couple({ scrollProgressRef, config, onReady }) {
     if (frames.current < 2 && ++frames.current === 2) onReady(true)
   })
 
-  const bride = useRef(), angle = useRef(config.bride.rotationY)
-  useFrame((_, delta) => { const t = THREE.MathUtils.clamp(scrollProgressRef.current * 2, 0, 1); angle.current = THREE.MathUtils.damp(angle.current, config.bride.rotationY + t * Math.PI * 4, 7, Math.min(delta,.05)); if (bride.current) bride.current.rotation.y = angle.current })
+  const bride = useRef()
+  useFrame(() => {
+    const turns = scrollProgressRef.current * 2
+    const rotation = THREE.MathUtils.smoothstep(turns, 0, 1)
+      + THREE.MathUtils.smoothstep(turns, 1, 2)
+    bride.current.rotation.y = config.bride.rotationY + rotation * Math.PI * 2
+  })
   const pivot = config.bride.handPivot
   const relative = config.bride.position.map((v, i) => v - pivot[i])
   return <><Model url={MODEL_URLS.groom} config={config.groom} /><group ref={bride} position={pivot}><group position={relative}><Model url={MODEL_URLS.bride} config={config.bride} bare /></group></group></>
