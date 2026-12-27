@@ -72,6 +72,18 @@ function Explore() {
             </ul>
           </Card>
         ))}
+        <Card className="text-center text-crimson md:col-span-2">
+          <h3 className="font-display text-3xl">Need help planning your visit?</h3>
+          <p className="mt-2 text-sm text-ink">Call Sam or Amshu for more details.</p>
+          <div className="mt-3 flex flex-wrap justify-center gap-x-8">
+            <a className="py-3 font-semibold underline underline-offset-4" href="tel:+917306075880">
+              Sam · 7306075880
+            </a>
+            <a className="py-3 font-semibold underline underline-offset-4" href="tel:+917975423150">
+              Amshu · 7975423150
+            </a>
+          </div>
+        </Card>
       </div>
     </section>
   )
