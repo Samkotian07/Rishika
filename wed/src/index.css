@@ -82,6 +82,10 @@
 .accent.right-0 { translate: 75% 0 }
 .ceremony { text-align:center; color:#6e1029 }
 .ceremony img { margin:0 auto 1rem; height:clamp(11rem,25vw,16rem); object-fit:contain }
+.ceremony-art {
+  filter: url("#ceremony-cutout");
+  mask-image: linear-gradient(to bottom, black 94%, transparent);
+}
 .haldi {
   background: radial-gradient(ellipse at 50% 28%, #fff7dfeb, transparent 64%),
     linear-gradient(145deg, #fff3e3db, #ffdcc9b8 58%, #f7bfabc9);

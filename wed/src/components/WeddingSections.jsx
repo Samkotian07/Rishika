@@ -2,7 +2,8 @@
 import { CalendarPlus, MapPin, ArrowUpRight } from 'lucide-react'
 import { WEDDING_DATA as W } from '../config/weddingData'
 import couple from '../assets/haldi-couple.png'
-import peacock from '../assets/florals/peacock.png'
+import mehndi from '../assets/Mehndi.png'
+import muhurtham from '../assets/Muhurtham.png'
 import roses from '../assets/florals/rose-watercolor.png'
 import stem from '../assets/florals/crimson-stem.png'
 import spray from '../assets/florals/burgundy-spray.png'
@@ -128,11 +129,11 @@ export default function WeddingSections() {
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             <div className="rounded-2xl border border-petal-soft/70 bg-white/25 p-5">
               <b className="text-crimson">Bride</b>
-              <p className="mt-1 text-ink">{W.bride}</p>
+              <p className="mt-2 font-display text-3xl font-semibold text-crimson">{W.bride}</p>
             </div>
             <div className="rounded-2xl border border-petal-soft/70 bg-white/25 p-5">
               <b className="text-crimson">Groom</b>
-              <p className="mt-1 text-ink">{W.groom}</p>
+              <p className="mt-2 font-display text-3xl font-semibold text-crimson">{W.groom}</p>
             </div>
           </div>
         </Card>
@@ -157,10 +158,24 @@ export default function WeddingSections() {
         </Card>
       </section>
 
-      <section className="relative mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+      <section className="relative mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
+        {/* The white backdrops have nearly equal RGB channels. Weight blue
+            most heavily to keep the warmer ivory and gold details opaque. */}
+        <svg width="0" height="0" className="absolute" aria-hidden="true">
+          <defs>
+            <filter id="ceremony-cutout" colorInterpolationFilters="sRGB">
+              <feColorMatrix type="matrix" values="
+                1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                0 -2 -8 0 9.8" result="matte" />
+              <feComposite in="SourceGraphic" in2="matte" operator="in" />
+            </filter>
+          </defs>
+        </svg>
         {W.events.map(e => (
           <Card key={e.id} className={'ceremony ' + e.id}>
-            <img src={e.id === 'haldi' ? couple : peacock} alt="" loading="lazy" />
+            <img src={e.id === 'haldi' ? couple : e.id === 'mehndi' ? mehndi : muhurtham} className={e.id === 'haldi' ? '' : 'ceremony-art'} alt="" loading="lazy" />
             <h2 className="font-display text-4xl font-semibold">{e.title}</h2>
             {e.date && (
               <time dateTime={e.date} className="mt-2 block font-display text-2xl font-semibold">
@@ -168,7 +183,8 @@ export default function WeddingSections() {
               </time>
             )}
             <p className="my-3">{e.venue || W.venue}</p>
-            {e.time ? <p>{e.time}</p> : <p className="dress">Dress code &middot; {e.dressCode}</p>}
+            {e.time && <p>{e.time}</p>}
+            {e.dressCode && <p className="dress mt-3">Dress code &middot; {e.dressCode}</p>}
           </Card>
         ))}
       </section>
@@ -214,7 +230,7 @@ export default function WeddingSections() {
           <p className="mt-5 text-sm text-petal-mist">
             With best compliments from
           </p>
-          <p className="mt-1 text-white">{W.bestCompliments}</p>
+          <p className="mt-1 whitespace-pre-line text-white">{W.bestCompliments}</p>
         </Card>
       </section>
 
