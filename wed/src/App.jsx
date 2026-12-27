@@ -13,17 +13,24 @@ function InvitationMusic() {
   const audio = useRef(null)
   const button = useRef(null)
   const [playing, setPlaying] = useState(false)
+  const [blocked, setBlocked] = useState(false)
+
+  function playMusic() {
+    audio.current.play().catch(error => {
+      if (error.name === 'NotAllowedError' && audio.current?.paused) setBlocked(true)
+    })
+  }
 
   useEffect(() => {
     const player = audio.current
     const listeners = new AbortController()
     const start = (event) => {
       if (button.current.contains(event?.target ?? null)) return
-      player.play().catch(() => setPlaying(!player.paused))
+      playMusic()
     }
     // Stop retrying once playback starts so a guest's pause always sticks.
     player.addEventListener('play', () => listeners.abort(), { signal: listeners.signal })
-    for (const type of ['click', 'touchend', 'keydown']) {
+    for (const type of ['pointerup', 'click', 'touchend', 'keydown']) {
       window.addEventListener(type, start, { passive: true, signal: listeners.signal })
     }
     start()
@@ -33,7 +40,26 @@ function InvitationMusic() {
   const label = playing ? 'Pause music' : 'Play music'
   return (
     <>
-      <audio ref={audio} src={song} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+      <audio
+        ref={audio}
+        src={song}
+        autoPlay
+        preload="auto"
+        onPlay={() => {
+          setPlaying(true)
+          setBlocked(false)
+        }}
+        onPause={() => setPlaying(false)}
+      />
+      {blocked && (
+        <button
+          type="button"
+          className="fixed bottom-[max(2rem,env(safe-area-inset-bottom))] left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-crimson px-5 py-3 text-sm text-cream shadow-lg"
+          onClick={playMusic}
+        >
+          <Volume2 size={17} /> Tap for music
+        </button>
+      )}
       <button
         ref={button}
         type="button"
@@ -42,7 +68,7 @@ function InvitationMusic() {
         title={label}
         onClick={() => {
           const player = audio.current
-          if (player.paused) player.play().catch(() => setPlaying(false))
+          if (player.paused) playMusic()
           else player.pause()
         }}
       >

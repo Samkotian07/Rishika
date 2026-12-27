@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState } from 'react'
-import { CalendarPlus, MapPin, ArrowUpRight } from 'lucide-react'
+import { CalendarPlus, MapPin, ArrowUpRight, ChevronDown } from 'lucide-react'
 import { WEDDING_DATA as W } from '../config/weddingData'
 import couple from '../assets/haldi-couple.png'
 import mehndi from '../assets/Mehndi.png'
@@ -33,15 +33,25 @@ const guide = {
     ['Coastal favourites', 'Try a spicy ghee roast, then cool off with a Gadbad sundae at Pabbas.', 'Pabbas'],
   ],
 }
-{/*}
 function Explore() {
+  const [open, setOpen] = useState(false)
   return (
     <section id="explore" className="relative mx-auto max-w-5xl">
       <img src={silk} alt="" loading="lazy" className="mx-auto w-16" />
-      <h2 className="mb-9 text-center font-display text-4xl text-crimson sm:text-5xl">
-        Explore Kasaragod &amp; Mangalore
+      <h2 className="mt-3 text-center font-display text-4xl text-crimson sm:text-5xl">
+        New to Kasaragod or Mangalore?
       </h2>
-      <div className="relative grid gap-6 md:grid-cols-2">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="visitor-guide"
+        onClick={() => setOpen(value => !value)}
+        className="mx-auto mt-5 flex items-center gap-2 rounded-full bg-crimson px-6 py-3 text-sm text-white shadow-rosy hover:bg-crimson-light"
+      >
+        {open ? 'Hide local guide' : 'Explore local favourites'}
+        <ChevronDown size={18} aria-hidden="true" className={open ? 'rotate-180' : ''} />
+      </button>
+      <div id="visitor-guide" hidden={!open} className={open ? 'relative mt-12 grid gap-6 md:grid-cols-2' : ''}>
         <img src={spray} alt="" loading="lazy" className="accent left-0 bottom-0" />
         <img src={foliage} alt="" loading="lazy" className="accent right-0 top-0" />
         {Object.entries(guide).map(([city, places]) => (
@@ -66,7 +76,6 @@ function Explore() {
     </section>
   )
 }
-*/}
 function Countdown() {
   const [n, setN] = useState(() => Date.now())
   useEffect(() => {
@@ -234,7 +243,7 @@ export default function WeddingSections() {
         </Card>
       </section>
 
-      {/* <Explore /> */}
+      <Explore />
 
       <footer className="py-8 text-center">
         <img src={rose} alt="" loading="lazy" className="mx-auto mb-4 w-12 mix-blend-multiply" />

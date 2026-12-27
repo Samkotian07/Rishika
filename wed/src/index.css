@@ -202,7 +202,6 @@
   .accent.bottom-0 { translate: -14% 52% }
   .accent.left-0:not(.bottom-0) + .rosy-card { padding-top: 2.75rem }
   .accent.right-0 + .rosy-card { padding-top: 3rem }
-  #explore h2 { margin-bottom: 3rem }
 }
 .heart-loader {
   position: relative;
